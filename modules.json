@@ -1,1 +1,53 @@
-[{"args":["--strict","--ignore-system","--id","hongguo.adblock"],"name":"红果短剧广告拦截","output":"HongGuo-AdBlock.rkmod","upstream":"https://raw.githubusercontent.com/Tartarus2014/Loon-Script/refs/heads/master/Plugin/Block/hgdj.lpx"},{"args":["--strict","--id","youtube.enhanced"],"name":"YouTube增强","output":"YouTube-Enhanced.rkmod","upstream":"https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Egern-YouTube.yaml"},{"args":["--strict","--id","awavenue.ads-rule"],"name":"AWAvenue Ads Rule","output":"AWAvenue-Ads-Rule.rkmod","upstream":"https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-module.sgmodule"},{"args":["--strict","--id","tieba.lite"],"name":"贴吧 Lite","output":"TiebaLite.rkmod","upstream":"https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.yaml"}]
+[
+  {
+    "args": [
+      "--strict",
+      "--ignore-system",
+      "--id",
+      "hongguo.adblock"
+    ],
+    "name": "红果短剧广告拦截",
+    "output": "HongGuo-AdBlock.rkmod",
+    "upstream": "https://raw.githubusercontent.com/Tartarus2014/Loon-Script/refs/heads/master/Plugin/Block/hgdj.lpx"
+  },
+  {
+    "args": [
+      "--strict",
+      "--id",
+      "youtube.enhanced"
+    ],
+    "name": "YouTube增强",
+    "output": "YouTube-Enhanced.rkmod",
+    "upstream": "https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Egern-YouTube.yaml"
+  },
+  {
+    "args": [
+      "--strict",
+      "--id",
+      "awavenue.ads-rule"
+    ],
+    "name": "AWAvenue Ads Rule",
+    "output": "AWAvenue-Ads-Rule.rkmod",
+    "upstream": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-module.sgmodule"
+  },
+  {
+    "args": [
+      "--strict",
+      "--id",
+      "tieba.lite"
+    ],
+    "name": "贴吧 Lite",
+    "output": "TiebaLite.rkmod",
+    "upstream": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.yaml"
+  },
+  {
+    "name": "微博去广告",
+    "upstream": "https://raw.githubusercontent.com/deanxizian/loon_to_surge/main/Loon/Weibo_remove_ads.lpx",
+    "output": "Weibo-Remove-Ads.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "weibo.remove-ads"
+    ]
+  }
+]
