@@ -1,0 +1,32 @@
+# 红果短剧广告拦截 — converted from a Loon module by convert_to_rkmod.py.
+# Source: https://raw.githubusercontent.com/Tartarus2014/Loon-Script/refs/heads/master/Plugin/Block/hgdj.lpx
+
+schema-version: 1
+kind: module
+meta:
+  id: hongguo.adblock
+  name: "红果短剧广告拦截"
+  description: "拦截红果短剧及字节系相关广告请求，同时直连内容服务器避免加载异常"
+  version: 1.0.0
+  homepage: "https://github.com/Tartarus2014/Loon-Script"
+  category: "去广告"
+  tags: ["去广告"]
+rules:
+  # 红果核心广告拦截（必加）
+  - "DOMAIN-SUFFIX, hongguoapp.com, reject"
+  - "DOMAIN-SUFFIX, hongguosdk.com, reject"
+  - "DOMAIN-SUFFIX, pangolin-sdk-toutiao.com, reject"
+  - "DOMAIN-SUFFIX, pglstatp-toutiao.com, reject"
+  - "DOMAIN-KEYWORD, ad-union-sdk, reject"
+  - "DOMAIN-KEYWORD, be-pack, reject"
+  - "DOMAIN-KEYWORD, hongguo.ad, reject"
+  # 字节系广告兜底（红果隶属字节）
+  - "DOMAIN-SUFFIX, ad.pangle.cn, reject"
+  - "DOMAIN-SUFFIX, ad.pangolin.cn, reject"
+  - "DOMAIN-SUFFIX, zijieapi.com, reject"
+  - "DOMAIN-KEYWORD, tnc.snssdk, reject"
+  # 红果内容直连（避免加载异常）
+  - "DOMAIN-SUFFIX, hongguo.com, direct"
+  - "DOMAIN-SUFFIX, hongguo.douyin.com, direct"
+  - "DOMAIN-SUFFIX, byteimg.com, direct"
+  - "DOMAIN-SUFFIX, pstatp.com, direct"
