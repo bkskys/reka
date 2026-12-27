@@ -1,0 +1,39 @@
+# 米游社去广告 — converted from a Loon module by convert_to_rkmod.py.
+# Source: https://raw.githubusercontent.com/deanxizian/loon_to_surge/main/Loon/miHoYoBBS_remove_ads.lpx
+# WARNING: 1 item(s) could not be converted; see the conversion report. Originals:
+#   [[Rewrite] line 18] response if ${url} ~= /^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppStartupData$/i then response.json.delete(["data.resp_map./teenager/api/info", "data.resp_map[\"/apihub/api/getAppConf
+
+schema-version: 1
+kind: module
+meta:
+  id: mihoyobbs.remove-ads
+  name: "米游社去广告"
+  description: "移除开屏广告、搜索栏热搜及资讯、青少年模式弹窗。"
+  version: 1.0.0
+  author: "可莉🅥"
+  homepage: "https://hub.kelee.one"
+  category: "去广告"
+  tags: ["去广告"]
+mitm:
+  hostnames:
+    - bbs-api.miyoushe.com
+    - bbs-api-ab.miyoushe.com
+    - bbs-api-static.miyoushe.com
+  auto-quic-block: true
+http-rewrites:
+  - match: "(?i)^https:\\/\\/bbs-api(-ab)?\\.miyoushe\\.com\\/apihub\\/api\\/getAppSplash$"
+    action: reject
+    response: dict
+  - match: "(?i)^https:\\/\\/bbs-api(-ab)?\\.miyoushe\\.com\\/apihub\\/api\\/getHotKeywordAndEvent$"
+    action: reject
+    response: dict
+  - match: "(?i)^https:\\/\\/bbs-api-static\\.miyoushe\\.com\\/search\\/api\\/search\\/pre_keyword\\?"
+    action: reject
+    response: dict
+body-rewrites:
+  - match: "(?i)^https:\\/\\/bbs-api(-ab)?\\.miyoushe\\.com\\/apihub\\/api\\/getAppConfig$"
+    phase: response
+    jq: ".data.config.teenager_popup_freq_type = 0 | .data.config.is_show_teenager_mode_btn = 0"
+  - match: "(?i)^https:\\/\\/bbs-api-ab\\.miyoushe\\.com\\/teenager\\/api\\/info$"
+    phase: response
+    jq: ".data.is_enabled = false | .data.is_teenager = false | .data.is_force = false"

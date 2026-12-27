@@ -49,5 +49,220 @@
       "--id",
       "weibo.remove-ads"
     ]
+  },
+  {
+    "name": "Reddit 去广告",
+    "upstream": "https://raw.githubusercontent.com/QingRex/LoonKissSurge/main/Surge/Official/Reddit%20%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule",
+    "output": "Reddit-Remove-Ads.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "reddit.remove-ads"
+    ]
+  },
+  {
+    "name": "pluginhub",
+    "upstream": "https://raw.githubusercontent.com/158212892/QuantumultXMark/refs/heads/main/My/Egern/modules/pluginhub.yaml",
+    "output": "PluginHub.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "pluginhub.module"
+    ]
+  },
+  {
+    "name": "skip-proxy-lists",
+    "upstream": "https://raw.githubusercontent.com/mieqq/mieqq/refs/heads/master/skip-proxy-lists.sgmodule",
+    "output": "Skip-Proxy-Lists.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "skip-proxy.lists"
+    ]
+  },
+  {
+    "name": "General",
+    "upstream": "https://github.com/VirgilClyne/GetSomeFries/raw/main/sgmodule/General.sgmodule",
+    "output": "General.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "general.module"
+    ]
+  },
+  {
+    "name": "知乎去广告",
+    "upstream": "https://raw.githubusercontent.com/deanxizian/loon_to_surge/main/Loon/Zhihu_remove_ads.lpx",
+    "output": "Zhihu-Remove-Ads.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "zhihu.remove-ads"
+    ]
+  },
+  {
+    "name": "闲鱼",
+    "upstream": "https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partX/XianYu.sgmodule",
+    "output": "XianYu.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "xianyu.module"
+    ]
+  },
+  {
+    "name": "小红书",
+    "upstream": "https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partX/Xiaohongshu.sgmodule",
+    "output": "Xiaohongshu.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "xiaohongshu.module"
+    ]
+  },
+  {
+    "name": "高德地图去广告",
+    "upstream": "https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE%E5%8E%BB%E5%B9%BF%E5%91%8A.beta.sgmodule",
+    "output": "Gaode-Remove-Ads.rkmod",
+    "args": [
+      "--id",
+      "gaode.remove-ads"
+    ]
+  },
+  {
+    "name": "QQ音乐去广告",
+    "upstream": "https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/QQ%E9%9F%B3%E4%B9%90%E5%8E%BB%E5%B9%BF%E5%91%8A.beta.sgmodule",
+    "output": "QQMusic-Remove-Ads.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "qqmusic.remove-ads"
+    ]
+  },
+  {
+    "name": "米游社去广告",
+    "upstream": "https://raw.githubusercontent.com/deanxizian/loon_to_surge/main/Loon/miHoYoBBS_remove_ads.lpx",
+    "output": "MiHoYoBBS-Remove-Ads.rkmod",
+    "args": [
+      "--id",
+      "mihoyobbs.remove-ads"
+    ]
+  },
+  {
+    "name": "bilibili",
+    "upstream": "https://github.com/kokoryh/Sparkle/raw/refs/heads/master/release/surge/module/bilibili.sgmodule",
+    "output": "Bilibili.rkmod",
+    "args": [
+      "--id",
+      "bilibili.module"
+    ]
+  },
+  {
+    "name": "Google",
+    "upstream": "https://raw.githubusercontent.com/limbopro/Profiles4limbo/main/Surge/Google.sgmodule",
+    "output": "Google.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "google.module"
+    ]
+  },
+  {
+    "name": "Script-Hub",
+    "upstream": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.surge.sgmodule",
+    "output": "Script-Hub.rkmod",
+    "args": [
+      "--id",
+      "script-hub.module"
+    ]
+  },
+  {
+    "name": "贴吧去广告",
+    "upstream": "https://raw.githubusercontent.com/deanxizian/loon_to_surge/main/Loon/Tieba_remove_ads.lpx",
+    "output": "Tieba-Remove-Ads.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "tieba.remove-ads"
+    ]
+  },
+  {
+    "name": "location-spoofer",
+    "upstream": "https://raw.githubusercontent.com/mekos2772/ios-location-spoofer/refs/heads/main/ios-location-spoofer.lnplugin",
+    "output": "Location-Spoofer.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "location.spoofer"
+    ]
+  },
+  {
+    "name": "youtube hide-shorts",
+    "upstream": "https://raw.githubusercontent.com/Aioneas/Surge/main/Module/youtube.aioneas.hide-shorts.sgmodule",
+    "output": "YouTube-Hide-Shorts.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "youtube.hide-shorts"
+    ]
+  },
+  {
+    "name": "emby",
+    "upstream": "https://raw.githubusercontent.com/rartv/EmbyPublic/test/surge/emby.sgmodule",
+    "output": "Emby.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "emby.module"
+    ]
+  },
+  {
+    "name": "HTTPDNS拦截器",
+    "upstream": "https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/HTTPDNS%E6%8B%A6%E6%88%AA%E5%99%A8.beta.sgmodule",
+    "output": "HTTPDNS-Blocker.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "httpdns.blocker"
+    ]
+  },
+  {
+    "name": "爱奇艺",
+    "upstream": "https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partA/iQIYI.sgmodule",
+    "output": "iQIYI.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "iqiyi.module"
+    ]
+  },
+  {
+    "name": "喜马拉雅去广告",
+    "upstream": "https://raw.githubusercontent.com/deanxizian/loon_to_surge/main/Loon/Himalaya_remove_ads.lpx",
+    "output": "Himalaya-Remove-Ads.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "himalaya.remove-ads"
+    ]
+  },
+  {
+    "name": "GoogleCAPTCHA",
+    "upstream": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/Module/GoogleCAPTCHA.sgmodule",
+    "output": "GoogleCAPTCHA.rkmod",
+    "args": [
+      "--strict",
+      "--id",
+      "google.captcha"
+    ]
+  },
+  {
+    "name": "Sub-Store",
+    "upstream": "https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Surge.sgmodule",
+    "output": "Sub-Store.rkmod",
+    "args": [
+      "--id",
+      "sub-store.module"
+    ]
   }
 ]

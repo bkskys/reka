@@ -1,0 +1,27 @@
+# QQ音乐去广告 — converted from a Surge module by convert_to_rkmod.py.
+# Source: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/QQ%E9%9F%B3%E4%B9%90%E5%8E%BB%E5%B9%BF%E5%91%8A.beta.sgmodule
+# NOTE: [rules] 11 rule(s) carried extended-matching, which Reka does not document; the flag was left out and the rules kept (Reka domain rules match the Fake-IP/sniffed hostname, which covers part of extended-matching)
+
+schema-version: 1
+kind: module
+meta:
+  id: qqmusic.remove-ads
+  name: "QQ音乐去广告"
+  description: "过滤QQ音乐广告"
+  version: 1.0.0
+  author: "可莉🅥"
+  homepage: "https://hub.kelee.one"
+  category: "去广告"
+  tags: ["去广告"]
+rules:
+  - "DOMAIN, adstats.tencentmusic.com, reject, pre-matching"
+  - "DOMAIN, ad.tencentmusic.com, reject, pre-matching"
+  - "DOMAIN, adcdn.tencentmusic.com, reject, pre-matching"
+  - "DOMAIN, adcdn6.tencentmusic.com, reject, pre-matching"
+  - "DOMAIN, adexpo.tencentmusic.com, reject, pre-matching"
+  - "DOMAIN, adclick.tencentmusic.com, reject, pre-matching"
+  - "DOMAIN, mc.tencentmusic.com, reject, pre-matching"
+  - "DOMAIN, monitor.music.qq.com, reject, pre-matching"
+  - "DOMAIN, tmead.y.qq.com, reject, pre-matching"
+  - "DOMAIN, tmeadbak.y.qq.com, reject, pre-matching"
+  - "DOMAIN, tmeadquic.y.qq.com, reject, pre-matching"

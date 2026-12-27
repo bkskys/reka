@@ -1,0 +1,259 @@
+# 高德地图去广告 — converted from a Surge module by convert_to_rkmod.py.
+# Source: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE%E5%8E%BB%E5%B9%BF%E5%91%8A.beta.sgmodule
+# Script source: https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js
+# NOTE: [script] script source not embedded (https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js): download failed: HTTP Error 403: Forbidden; its handler does nothing
+# NOTE: [script] script source not embedded (https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js): download failed: HTTP Error 403: Forbidden; its handlers do nothing
+# NOTE: [rules] 3 rule(s) carried extended-matching, which Reka does not document; the flag was left out and the rules kept (Reka domain rules match the Fake-IP/sniffed hostname, which covers part of extended-matching)
+
+schema-version: 1
+kind: module
+meta:
+  id: gaode.remove-ads
+  name: "高德地图去广告"
+  description: "过滤高德地图开屏广告、各页面推广，精简我的页面。"
+  version: 1.0.0
+  author: "RuCu6[https://github.com/RuCu6], kelv1n1n[https://github.com/kelv1n1n], 可莉🅥"
+  homepage: "https://hub.kelee.one"
+  category: "去广告"
+  tags: ["去广告"]
+permissions:
+  fetch: []
+  notify: false
+  api: false
+mitm:
+  hostnames:
+    - "*.amap.com"
+    - m5.amap.com
+    - m5-zb.amap.com
+    - oss.amap.com
+    - ai.amap.com
+    - sns.amap.com
+  auto-quic-block: true
+rules:
+  - "DOMAIN, amap-aos-info-nogw.amap.com, reject, pre-matching"
+  - "DOMAIN, free-aos-cdn-image.amap.com, reject, pre-matching"
+  - "DOMAIN-SUFFIX, v.smtcdns.com, reject, pre-matching"
+body-rewrites:
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_business\\/process\\/marketingOperationStructured\\?"
+    phase: response
+    jq: "delpaths([[\"data\",\"commonMaterial\"]])"
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_business\\/process\\/marketingOperationStructured\\?"
+    phase: response
+    jq: "delpaths([[\"data\",\"tipsOperationLocation\"]])"
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_business\\/process\\/marketingOperationStructured\\?"
+    phase: response
+    jq: "delpaths([[\"data\",\"resourcePlacement\"]])"
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_poi\\/homepage\\?"
+    phase: response
+    jq: "delpaths([[\"history_tags\"]])"
+  - match: "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/sharedtrip\\/taxi\\/order_detail_car_tips\\?"
+    phase: response
+    jq: "delpaths([[\"data\",\"carTips\",\"data\",\"popupInfo\"]])"
+map-local:
+  - match: "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/ride\\/home\\/page\\/get_commuting_card\\?"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_business\\/process\\/orderList\\?"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search\\/new_hotword\\?"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/card-service-(?:car-end|route-plan)"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_poi\\/tips_adv\\?"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/oss\\.amap\\.com\\/ws\\/banner\\/lists\\/\\?"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/ai\\.amap\\.com\\/v1\\/ai_rec\\/"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/aos\\/main\\/page\\/product\\/list\\?"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/(?:main-page-assets|main-page-location|ridewalk-end-fc|usr-profile-fc\\/homeV2)"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/(?:mapapi\\/hint_text\\/offline_data|message\\/notice\\/list|shield\\/search\\/new_hotword)"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/scene\\/recommend\\?"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/valueadded\\/weather\\/v2\\?"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/sns\\.amap\\.com\\/ws\\/msgbox\\/pull_mp\\?"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/boss\\/(?:order\\/car\\/(?:feedback\\/get_card_questions|feedback\\/viptips|king_toolbox_car_bubble|remark\\/satisfactionConf|rights_information)|tips\\/onscene_visual_optimization)"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+  - match: "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/boss\\/(?:pay\\/web\\/paySuccess\\/info\\/request|transportation\\/diversion\\/resource\\/driving)"
+    data-type: text
+    data: "{}"
+    status-code: 200
+    headers:
+      Content-Type: application/json
+script-sources:
+  script-1:
+    code: |
+        // script source was not embedded: https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js
+scripts:
+  - id: script
+    name: "移除路线规划推广"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/aos\\/perception\\/publicTravel\\/beforeNavi\\?"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: script-2
+    name: "移除路线规划、导航结束页推广"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/bus\\/plan\\/integrate\\?"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: script-3
+    name: "移除导航详情页底部酒店、处理附近页"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/c3frontend\\/(?:af-(?:hotel|launch)\\/page\\/main|af-nearby\\/nearby)"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: "2"
+    name: "移除路线规划推广 2"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/perception\\/drive\\/(?:routeInfo|routePlan)"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: script-4
+    name: "移除搜索栏推广"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_bff\\/hotword\\?"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: script-5
+    name: "移除搜索详情页推广"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_poi\\/(?:mps|search\\/sp|sug|tips_operation_location)"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: script-6
+    name: "移除首页推广"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/(?:card-service-plan-home|main-page)"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: 2-2
+    name: "移除首页推广 2"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/frogserver\\/aocs\\/updatable\\/1\\?"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: script-7
+    name: "移除我的页面推广"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/dsp\\/profile\\/index\\/nodefaasv3\\?"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: script-8
+    name: "移除附近页推广"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search\\/nearbyrec_smart\\?"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: script-9
+    name: "移除开屏广告"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5\\.amap\\.com\\/ws\\/valueadded\\/alimama\\/splash_screen\\?"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: script-10
+    name: "移除打车页推广卡片、弹窗"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/boss\\/(?:car\\/order\\/content_info|order_web\\/friendly_information)"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: script-11
+    name: "移除打车页红点角标、天气图标"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/promotion-web\\/resource(\\/home)?\\?"
+    requires-body: true
+    format: surge
+    source: script-1
+  - id: script-12
+    name: "移除导航详情页推广"
+    "on": http-response
+    api: legacy
+    pattern: "^https:\\/\\/(?:info|m5)\\.amap\\.com\\/ws\\/shield\\/search\\/(?:common\\/coupon\\/info|poi\\/detail)"
+    requires-body: true
+    format: surge
+    source: script-1

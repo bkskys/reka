@@ -1,0 +1,25 @@
+# 🍟 Fries: 🌐 General Enhanced — converted from a Surge module by convert_to_rkmod.py.
+# Source: https://github.com/VirgilClyne/GetSomeFries/raw/main/sgmodule/General.sgmodule
+# NOTE: [dns_obj] DNS settings have no .rkmod counterpart in this converter and were left out
+# NOTE: [set_obj] general settings have no .rkmod counterpart in this converter and were left out
+
+schema-version: 1
+kind: module
+meta:
+  id: general.module
+  name: "🍟 Fries: 🌐 General Enhanced"
+  description: "(📱 iOS版) 1.添加跳过代理部分段内容 2.添加返回真实IP段内容 3.添加不可MitM的域名，防止打断连接"
+  version: 1.0.0
+  author: VirgilClyne
+  homepage: "https://github.com/VirgilClyne/GetSomeFries/wiki/🌐-通用"
+  category: "🍟 Fries"
+  tags: ["🍟 Fries"]
+  platforms: [ios]
+mitm:
+  exclude-hostnames:
+    - "*.facebook.com"
+    - "*.instagram.com"
+    - "*.twitter.com"
+    - "*.snssdk.com"
+    - "*.pstatp.com"
+  auto-quic-block: true

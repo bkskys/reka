@@ -1,0 +1,127 @@
+# Sub-Store — converted from a Surge module by convert_to_rkmod.py.
+# Source: https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Surge.sgmodule
+# Script source: https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js
+# Script source: https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js
+# Script source: https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js
+# NOTE: [[Script] line 11] non-numeric timeout ignored
+# NOTE: [[Script] line 13] non-numeric timeout ignored
+# NOTE: [[Script] line 15] non-numeric timeout ignored
+# NOTE: [[Script] line 15] wake-system is not supported in Reka; cron runs only while the device is awake
+# NOTE: [[Script] line 17] non-numeric timeout ignored
+# NOTE: [[Script] line 17] wake-system is not supported in Reka; cron runs only while the device is awake
+# NOTE: [script] script is 1372945 bytes; Reka handlers share an 8 MiB compile budget and about 500 KB of code fits — this may fail to compile
+# NOTE: [script] https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js uses policy-descriptor, which the shim does not map; those fetches use the default policy
+# NOTE: [script] https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js uses eval/new Function, which Reka refuses; that part will throw
+# NOTE: [script] https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js uses dynamic import(), which Reka refuses
+# NOTE: [script] https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js references CryptoJS/crypto package; Reka provides crypto.subtle only, so those calls will fail unless the script bundles its own copy
+# NOTE: [script] script is 1403858 bytes; Reka handlers share an 8 MiB compile budget and about 500 KB of code fits — this may fail to compile
+# NOTE: [script] https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js uses policy-descriptor, which the shim does not map; those fetches use the default policy
+# NOTE: [script] https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js uses eval/new Function, which Reka refuses; that part will throw
+# NOTE: [script] https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js uses dynamic import(), which Reka refuses
+# NOTE: [script] https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js references CryptoJS/crypto package; Reka provides crypto.subtle only, so those calls will fail unless the script bundles its own copy
+# NOTE: [script] script is 1333046 bytes; Reka handlers share an 8 MiB compile budget and about 500 KB of code fits — this may fail to compile
+# NOTE: [script] https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js uses policy-descriptor, which the shim does not map; those fetches use the default policy
+# NOTE: [script] https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js uses eval/new Function, which Reka refuses; that part will throw
+# NOTE: [script] https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js uses dynamic import(), which Reka refuses
+
+schema-version: 1
+kind: module
+meta:
+  id: sub-store.module
+  name: Sub-Store
+  description: "支持 Surge 正式版的参数设置功能. 测落地功能 ability: http-client-policy, 同步配置的定时 cronexp: 55 23 * * *"
+  version: 1.0.0
+  category: "订阅管理"
+  tags: ["订阅管理"]
+arguments:
+  ability:
+    type: string
+    default: http-client-policy
+  cronexp:
+    type: string
+    default: "55 23 * * *"
+  sync:
+    type: string
+    default: Sub-Store Sync
+  timeout:
+    type: number
+    default: 900
+  engine:
+    type: string
+    default: auto
+  produce:
+    type: string
+    default: "# Sub-Store Produce"
+  produce_cronexp:
+    type: string
+    default: "50 */6 * * *"
+  sync_success_notify:
+    type: bool
+    default: true
+  produce_sub:
+    type: string
+    default: "sub1,sub2"
+  produce_col:
+    type: string
+    default: "col1,col2"
+  max_size:
+    type: number
+    default: -1
+  cors:
+    type: string
+    default: "https://sub-store.vercel.app,http://substore.stash,https://substore.stash,https://sub.xream.eu.org"
+permissions:
+  fetch: [1.0.0.1, 119.28.28.28, 223.6.6.6, 8.8.4.4, a.com, api.github.com, cdn3.iconfinder.com, code.google.com, crypto-js.googlecode.com, dns.alidns.com, doh-pure.onedns.net, doh.pub, feross.org, getsurfboard.com, github.com, gitlab.com, ip-api.com, lodash.com, npms.io, openjsf.org, peggyjs.org, sub.xream.eu.org, telegram.me, underscorejs.org, www-cs-students.stanford.edu]
+  notify: true
+  api: false
+mitm:
+  hostnames:
+    - sub.store
+  auto-quic-block: true
+script-sources:
+  sub-store-core:
+    url: "https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js"
+    interval: 86400
+  sub-store-simple:
+    url: "https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js"
+    interval: 86400
+  sync:
+    url: "https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js"
+    interval: 86400
+scripts:
+  - id: sub-store-core
+    name: Sub-Store Core
+    "on": http-request
+    api: legacy
+    pattern: "^https?:\\/\\/sub\\.store\\/((download)|api\\/(preview|sync|(utils\\/node-info)))"
+    requires-body: true
+    format: surge
+    source: sub-store-core
+    argument: "cors={{arg.cors}}"
+    argument-type: string
+  - id: sub-store-simple
+    name: Sub-Store Simple
+    "on": http-request
+    api: legacy
+    pattern: "^https?:\\/\\/sub\\.store"
+    requires-body: true
+    format: surge
+    source: sub-store-simple
+    argument: "cors={{arg.cors}}"
+    argument-type: string
+  - id: sync
+    name: "{{{sync}}}"
+    "on": cron
+    api: legacy
+    cron: "{{arg.cronexp}}"
+    source: sync
+    argument: "sync_success_notify={{arg.sync_success_notify}}"
+    argument-type: string
+  - id: produce
+    name: "{{{produce}}}"
+    "on": cron
+    api: legacy
+    cron: "{{arg.produce_cronexp}}"
+    source: sync
+    argument: "sub={{arg.produce_sub}}&col={{arg.produce_col}}"
+    argument-type: string

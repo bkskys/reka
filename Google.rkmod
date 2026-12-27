@@ -1,0 +1,23 @@
+# Google Rewrite — converted from a Surge module by convert_to_rkmod.py.
+# Source: https://raw.githubusercontent.com/limbopro/Profiles4limbo/main/Surge/Google.sgmodule
+
+schema-version: 1
+kind: module
+meta:
+  id: google.module
+  name: Google Rewrite
+  description: "Safari 谷歌搜索重定向（Surge）"
+  version: 1.0.0
+  platforms: [ios]
+mitm:
+  hostnames:
+    - www.google.cn
+    - www.g.cn
+  auto-quic-block: true
+http-rewrites:
+  - match: "^https?://(www.)?g.cn"
+    action: 302
+    target: "https://www.google.com"
+  - match: "^https?://(www.)?google.cn"
+    action: 302
+    target: "https://www.google.com"

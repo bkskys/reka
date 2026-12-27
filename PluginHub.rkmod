@@ -1,0 +1,49 @@
+# Loon&Surge 2 Egern — converted from a Egern module by convert_to_rkmod.py.
+# Source: https://raw.githubusercontent.com/158212892/QuantumultXMark/refs/heads/main/My/Egern/modules/pluginhub.yaml
+
+schema-version: 1
+kind: module
+meta:
+  id: pluginhub.module
+  name: "Loon&Surge 2 Egern"
+  description: "使可莉插件中心等部分Loon或Surge插件站点安装时直接跳转Egern, 最低版本Egern v2.18.0"
+  version: 1.0.0
+  author: "https://hub.kelee.one, https://kelvinlab.wuyra.com, https://loonlab.103516.xyz/Plugin, https://surge.qingr.moe"
+mitm:
+  hostnames:
+    - hub.kelee.one
+    - kelvinlab.wuyra.com
+    - loonlab.103516.xyz
+    - surge.qingr.moe
+  auto-quic-block: true
+body-rewrites:
+  - match: "https://hub\\.kelee\\.one/(?:Lpx_)?list\\.json"
+    phase: response
+    replace:
+      - pattern: "loon://import\\?plugin"
+        value: "egern:///modules/new?url"
+  - match: "^https?:\\/\\/kelvinlab\\.wuyra\\.com\\/list.json"
+    phase: response
+    replace:
+      - pattern: "loon:\\/\\/import\\?plugin=|surge:\\/\\/\\/install-module\\?url="
+        value: "egern:///modules/new?url="
+  - match: "^https?:\\/\\/kelvinlab\\.wuyra\\.com\\/list.json"
+    phase: response
+    replace:
+      - pattern: "https:\\/\\/www\\.nsloon\\.com\\/openloon\\/import\\?rules="
+        value: "egern:///rules/new?type=rule_set&policy=DIRECT&match="
+  - match: "^https?:\\/\\/loonlab\\.103516\\.xyz\\/Plugin"
+    phase: response
+    replace:
+      - pattern: "loon:\\/\\/import\\?plugin=|surge:\\/\\/\\/install-module\\?url="
+        value: "egern:///modules/new?url="
+  - match: "^https?:\\/\\/loonlab\\.103516\\.xyz\\/Plugin"
+    phase: response
+    replace:
+      - pattern: "Loon 插件仓库"
+        value: "Loon2Egern 插件仓库"
+  - match: "https://surge\\.qingr\\.moe/"
+    phase: response
+    replace:
+      - pattern: "href=\"surge:///install-module\\?url="
+        value: "href=\"egern:///modules/new?url="

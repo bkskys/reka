@@ -1,0 +1,14 @@
+# Skip Proxy And Real-IP Lists — converted from a Surge module by convert_to_rkmod.py.
+# Source: https://raw.githubusercontent.com/mieqq/mieqq/refs/heads/master/skip-proxy-lists.sgmodule
+# NOTE: [dns_obj] DNS settings have no .rkmod counterpart in this converter and were left out
+# NOTE: [set_obj] general settings have no .rkmod counterpart in this converter and were left out
+
+schema-version: 1
+kind: module
+meta:
+  id: skip-proxy.lists
+  name: Skip Proxy And Real-IP Lists
+  description: "跳过部分应用的代理检测"
+  version: 1.0.0
+rules:
+  - "DOMAIN, msmp.abchina.com.cn, reject"
