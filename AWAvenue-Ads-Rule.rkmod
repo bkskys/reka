@@ -1,14 +1,14 @@
 # AWAvenue Ads Rule — converted from a Surge module by convert_to_rkmod.py.
 # Source: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-module.sgmodule
-# NOTE: [rules] 1018 rule(s) carried extended-matching, which Reka does not document; the flag was left out and the rules kept (Reka domain rules match the Fake-IP/sniffed hostname, which covers part of extended-matching)
+# NOTE: [rules] 1029 rule(s) carried extended-matching, which Reka does not document; the flag was left out and the rules kept (Reka domain rules match the Fake-IP/sniffed hostname, which covers part of extended-matching)
 
 schema-version: 1
 kind: module
 meta:
   id: awavenue.ads-rule
   name: AWAvenue Ads Rule
-  description: "Update time: 2026-12-29 02:52:01 UTC+8 Homepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule"
-  version: 2026.12.29
+  description: "Update time: 2026-12-30 22:03:39 UTC+8 Homepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule"
+  version: 2026.12.31
   author: TG-Twilight
   homepage: "https://awavenue.top"
   category: "广告拦截"
@@ -311,6 +311,7 @@ rules:
   - "DOMAIN, bid.shanghailingye.cn, reject, pre-matching"
   - "DOMAIN, bj-td-menta-01-callback.advlion.com, reject, pre-matching"
   - "DOMAIN, bj.ad.track.66mobi.com, reject, pre-matching"
+  - "DOMAIN, bjuser.jpush.cn, reject, pre-matching"
   - "DOMAIN, books-analytics-events.apple.com, reject, pre-matching"
   - "DOMAIN, boost-cmp.hismarttv.com, reject, pre-matching"
   - "DOMAIN, bootpreload.uve.weibo.com, reject, pre-matching"
@@ -346,6 +347,8 @@ rules:
   - "DOMAIN, cdn.iads.unitychina.cn, reject, pre-matching"
   - "DOMAIN, cdn.liftoff-creatives.io, reject, pre-matching"
   - "DOMAIN, cdn.ynuf.aliapp.org, reject, pre-matching"
+  - "DOMAIN, ce3e75d5-ipv6.jpush.cn, reject, pre-matching"
+  - "DOMAIN, ce3e75d5.jpush.cn, reject, pre-matching"
   - "DOMAIN, cfg.imtt.qq.com, reject, pre-matching"
   - "DOMAIN, chat1.jd.com, reject, pre-matching"
   - "DOMAIN, cheka.biz.weibo.com, reject, pre-matching"
@@ -372,6 +375,7 @@ rules:
   - "DOMAIN, conf.hpplay.cn, reject, pre-matching"
   - "DOMAIN, config.chsmarttv.com, reject, pre-matching"
   - "DOMAIN, config.inmobi.com, reject, pre-matching"
+  - "DOMAIN, config.jpush.cn, reject, pre-matching"
   - "DOMAIN, config.unityads.unity3d.com, reject, pre-matching"
   - "DOMAIN, cpc-service-square.aiclk.com, reject, pre-matching"
   - "DOMAIN, cpro.baidustatic.com, reject, pre-matching"
@@ -502,6 +506,7 @@ rules:
   - "DOMAIN, ifs.tanx.com, reject, pre-matching"
   - "DOMAIN, ii.gdt.qq.com, reject, pre-matching"
   - "DOMAIN, im-x.jd.com, reject, pre-matching"
+  - "DOMAIN, im64.jpush.cn, reject, pre-matching"
   - "DOMAIN, image-ad.sm.cn, reject, pre-matching"
   - "DOMAIN, image.hpplay.cn, reject, pre-matching"
   - "DOMAIN, images.outbrainimg.com, reject, pre-matching"
@@ -525,9 +530,7 @@ rules:
   - "DOMAIN, ixav-cse.avlyun.com, reject, pre-matching"
   - "DOMAIN, iyfbodn.com, reject, pre-matching"
   - "DOMAIN, janapi.jd.com, reject, pre-matching"
-  - "DOMAIN, jiguang.cn, reject, pre-matching"
   - "DOMAIN, jp.ad.gameley.com, reject, pre-matching"
-  - "DOMAIN, jpush.cn, reject, pre-matching"
   - "DOMAIN, jpush.html5.qq.com, reject, pre-matching"
   - "DOMAIN, jpush.io, reject, pre-matching"
   - "DOMAIN, jswebcollects.kugou.com, reject, pre-matching"
@@ -756,6 +759,7 @@ rules:
   - "DOMAIN, rtb.adxsenmeng.com, reject, pre-matching"
   - "DOMAIN, rtb.voiceads.cn, reject, pre-matching"
   - "DOMAIN, s.amazon-adsystem.com, reject, pre-matching"
+  - "DOMAIN, s.jpush.cn, reject, pre-matching"
   - "DOMAIN, s1.cdn-sg.advlion.com, reject, pre-matching"
   - "DOMAIN, s8t.teads.tv, reject, pre-matching"
   - "DOMAIN, saad.ms.zhangyue.net, reject, pre-matching"
@@ -819,6 +823,7 @@ rules:
   - "DOMAIN, shihuo.log.shihuocdn.cn, reject, pre-matching"
   - "DOMAIN, shouji.sogou.com, reject, pre-matching"
   - "DOMAIN, sigmob.com, reject, pre-matching"
+  - "DOMAIN, sis-ipv6.jpush.cn, reject, pre-matching"
   - "DOMAIN, skdisplay.jd.com, reject, pre-matching"
   - "DOMAIN, sl.hpplay.cn, reject, pre-matching"
   - "DOMAIN, slb-p2p.vcloud.ks-live.com, reject, pre-matching"
@@ -829,6 +834,8 @@ rules:
   - "DOMAIN, sngmta.qq.com, reject, pre-matching"
   - "DOMAIN, snowflake.qq.com, reject, pre-matching"
   - "DOMAIN, ssapi.anythinktech.com, reject, pre-matching"
+  - "DOMAIN, ssp-sdk-api.jiguang.cn, reject, pre-matching"
+  - "DOMAIN, ssp-sdk-status.jiguang.cn, reject, pre-matching"
   - "DOMAIN, ssp.cloooud.com, reject, pre-matching"
   - "DOMAIN, staging-notify.sec.miui.com, reject, pre-matching"
   - "DOMAIN, stat.dongqiudi.com, reject, pre-matching"
@@ -838,6 +845,8 @@ rules:
   - "DOMAIN, static.fancyapi.com, reject, pre-matching"
   - "DOMAIN, statichf.shihuocdn.cn, reject, pre-matching"
   - "DOMAIN, statics.woozooo.com, reject, pre-matching"
+  - "DOMAIN, stats-ipv6.jpush.cn, reject, pre-matching"
+  - "DOMAIN, stats.jpush.cn, reject, pre-matching"
   - "DOMAIN, stats.wp.com, reject, pre-matching"
   - "DOMAIN, statsigapi.net, reject, pre-matching"
   - "DOMAIN, stg-data.ads.heytapmobi.com, reject, pre-matching"
@@ -915,6 +924,7 @@ rules:
   - "DOMAIN, tracking-adnet.vivo.com.cn, reject, pre-matching"
   - "DOMAIN, tracking.miui.com, reject, pre-matching"
   - "DOMAIN, tracking.rus.miui.com, reject, pre-matching"
+  - "DOMAIN, tsis.jpush.cn, reject, pre-matching"
   - "DOMAIN, tstatic.66mobi.com, reject, pre-matching"
   - "DOMAIN, tuiguang.meitu.com, reject, pre-matching"
   - "DOMAIN, tvapp.hpplay.cn, reject, pre-matching"
@@ -949,6 +959,7 @@ rules:
   - "DOMAIN, upgrade-update.hismarttv.com, reject, pre-matching"
   - "DOMAIN, uranus.jd.com, reject, pre-matching"
   - "DOMAIN, us.l.qq.com, reject, pre-matching"
+  - "DOMAIN, user.jpush.cn, reject, pre-matching"
   - "DOMAIN, usr-api.aiclk.com, reject, pre-matching"
   - "DOMAIN, utoken.umeng.com, reject, pre-matching"
   - "DOMAIN, v.110route.cn, reject, pre-matching"
